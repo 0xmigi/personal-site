@@ -74,6 +74,10 @@ carousel), optional `agent: true` (adds a
 - `pnpm sync-commits` — refresh `src/data/commits.json` from GitHub (also runs
   automatically at the start of `pnpm build`). Fails soft: if the API is
   unreachable it keeps the committed snapshot, so a build never breaks. Set a
-  `GITHUB_TOKEN` env var (locally and in Vercel) to avoid the 60-req/hr
+  `GITHUB_TOKEN` env var (locally, and in Cloudflare if builds run there) to avoid the 60-req/hr
   unauthenticated rate limit; public repos work without one.
-- Deploys via Vercel on push to `main` (production = azuolas.xyz).
+- Hosted on Cloudflare as a static-assets Worker (`wrangler.jsonc`, Worker
+  `azuolas-xyz`, custom domain azuolas.xyz). `pnpm run deploy` builds and uploads
+  `dist/`. Moved off Vercel in Dec 2026 after the Hobby account was paused for usage
+  from other projects. The Cloudflare `cf` CLI only supports Astro 7+, so this
+  project uses Wrangler.

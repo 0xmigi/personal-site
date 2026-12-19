@@ -1,0 +1,10 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "azuolas-xyz",
+  "compatibility_date": "2026-12-01",
+  // Static Astro build — no Worker code, just the dist/ folder.
+  "assets": {
+    "directory": "./dist"
+  },
+  "routes": [{ "pattern": "azuolas.xyz", "custom_domain": true }]
+}

@@ -1,5 +1,4 @@
 ---
-import Analytics from '@vercel/analytics/astro';
 import '../styles/global.css';
 
 interface Props {
@@ -26,7 +25,6 @@ const {
     <link rel="icon" type="image/jpeg" href="/avatar.jpg" />
     <link rel="apple-touch-icon" href="/avatar.jpg" />
     <title>{title}</title>
-    <Analytics />
   </head>
   <body
     class:list={[

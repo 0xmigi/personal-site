@@ -1,0 +1,14 @@
+# Pushes to main rebuild and deploy the site on Cloudflare (Workers Builds).
+# The hook URL is a repo secret; Cloudflare runs `pnpm build` + `wrangler deploy`.
+name: Deploy
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - run: curl -fsS -X POST "$HOOK"
+        env:
+          HOOK: ${{ secrets.CF_DEPLOY_HOOK_URL }}

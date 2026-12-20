@@ -77,8 +77,9 @@ carousel), optional `agent: true` (adds a
   `GITHUB_TOKEN` env var (locally, and in Cloudflare if builds run there) to avoid the 60-req/hr
   unauthenticated rate limit; public repos work without one.
 - Hosted on Cloudflare as a static-assets Worker (`wrangler.jsonc`, Worker
-  `azuolas-xyz`, custom domain azuolas.xyz). Workers Builds deploys on push to
-  `main` (`pnpm build` → `npx wrangler deploy`); `pnpm run deploy` does the same by
+  `azuolas-xyz`, custom domain azuolas.xyz). A push to `main` runs
+  `.github/workflows/deploy.yml`, which calls a Workers Builds deploy hook
+  (`pnpm build` → `npx wrangler deploy` on Cloudflare); `pnpm run deploy` does the same by
   hand. DNS for azuolas.xyz is on Cloudflare; the domain is still registered
   through Vercel. Moved off Vercel in Dec 2026 after the Hobby account was paused for usage
   from other projects. The Cloudflare `cf` CLI only supports Astro 7+, so this
